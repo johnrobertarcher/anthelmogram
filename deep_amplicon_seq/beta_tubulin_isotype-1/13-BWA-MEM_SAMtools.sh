@@ -6,7 +6,7 @@ set -euo pipefail
 # input fastq directory (generated during [12-AHG_beta_tub_1_SPECIES_FASTQ.Rmd])
 FASTQ_DIR="" ### <- */species_specific_FASTQ
 
-# input reference database (all species)
+# input reference database
 REF="" ### <- */reference_databases/beta_tubulin_isotype-1/reference_directory/beta_tub_iso-1_consensus_sequences_JA.fasta
 
 # output
