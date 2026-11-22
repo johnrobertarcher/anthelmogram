@@ -1,5 +1,5 @@
 #!/bin/bash
-### use PICARD TOOLS to add header and sample information back to BAM files (lost during BAM processing) and re-index
+### use PICKARD TOOLS to add header and sample information back to BAM files (lost during BAM processing) and re-index
 set -euo pipefail
 
 # input BWA alignments
