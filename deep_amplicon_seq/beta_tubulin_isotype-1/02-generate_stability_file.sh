@@ -3,10 +3,10 @@
 set -euo pipefail
 
 # input cutadapt'ed paired-end reads
-RAW_DIR="" ### <- cutadapt output filepath: */cutadapt_beta_tubulin_isotype-1
+RAW_DIR="/Users/john.archer/Desktop/janne_temp/janne_fastq/cutadapt_beta_tubulin_isotype-1" ### <- cutadapt output filepath: */cutadapt_beta_tubulin_isotype-1
 
 # output. NOTE: change stability file ID, depending on illumina run ID
-OUTFILE="" ### <- */AHG_illumina_*_stability_file.txt
+OUTFILE="/Users/john.archer/Desktop/janne_temp/janne_fastq/JANNE_TEST_stability_file.txt" ### <- */AHG_illumina_*_stability_file.txt
 
 # remove previous version, if present
 rm -f "$OUTFILE"

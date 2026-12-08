@@ -1,0 +1,37 @@
+#!/bin/bash
+### create and install beta-tubulin isotype-1 conda environment
+set -euo pipefail
+
+# name enviroment
+ENV_NAME="beta_tubulin_isotype-1"
+
+# initialise conda
+eval "$(conda shell.bash hook)"
+
+# create environment and install packages needed for beta tubulin isotype 1 pipeline
+conda create --yes \
+    --name "$ENV_NAME" \
+    python=3.11 \
+    mothur \
+    blast \
+    pear \
+    fastp \
+    bwa \
+    samtools \
+    picard \
+    vardict \
+    snpeff \
+    bcftools \
+    --channel conda-forge \
+    --channel bioconda \
+    --strict-channel-priority
+
+# activate environment
+conda activate "$ENV_NAME"
+
+# verify installation
+echo "checking installed packages:"
+conda list
+
+echo "environment '$ENV_NAME' created and activated"
+echo "beta_tubulin_isotype-1_environment.sh done"
