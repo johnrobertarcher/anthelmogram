@@ -2,6 +2,10 @@
 ### merge cutadapt'ed paired-end reads using MOTHUR make.contigs
 set -euo pipefail
 
+# activate 'beta_tubulin_isotype-1' conda environment
+eval "$(conda shell.bash hook)"
+conda activate beta_tubulin_isotype-1
+
 # input illumina run-specific stability file
 FILELIST="" ### <- generate_stability_file.sh output path: */AHG_illumina_*_stability_file.txt
 
