@@ -3,11 +3,11 @@
 set -euo pipefail
 
 # input directory (PEAR output)
-INPUT_DIR="" ### <- */AHG_illumina_*_PEAR_output
+INPUT_DIR="" ### <- */PEAR
 
 # output
-OUTPUT_DIR="" ### <- */AHG_illumina_*_PEARed_FASTP_filtered
-REPORT_DIR="" ### <- */AHG_illumina_*_FASTP_reports
+OUTPUT_DIR="" ### <- */PEAR/filtered
+REPORT_DIR="" ### <- */PEAR/reports
 
 # setup
 mkdir -p "$OUTPUT_DIR"
@@ -51,4 +51,4 @@ for f in "$INPUT_DIR"/*.assembled.fastq; do
 
 done
 
-echo "filter_PEARed_reads_FASTP.sh done"
+echo "PEAR_filter.sh done"

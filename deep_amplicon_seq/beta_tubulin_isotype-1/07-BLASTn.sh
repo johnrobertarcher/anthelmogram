@@ -1,19 +1,26 @@
 #!/bin/bash
-### use generated [*/AHG_illumina_*_KEPT_SEQUENCES.fasta] to perform BLASTn
+### use generated [*_KEPT_SEQUENCES.fasta] to perform BLASTn
 # NOTE: returns top three hits only (for future kNN = 3)
 set -euo pipefail
 
+# activate 'beta_tubulin_isotype-1' conda environment
+eval "$(conda shell.bash hook)"
+set +u
+conda activate beta_tubulin_isotype-1
+set -u
+
 # input query fasta
-QUERY_FASTA="" ### <- */AHG_illumina_*_KEPT_SEQUENCES.fasta
+INPUT_DIR="" ### <- */MOTHUR
+QUERY_FASTA="$INPUT_DIR/" ### <- *_KEPT_SEQUENCES.fasta
 
 # input reference databse fasta
 REF_FASTA="" ### <- */reference_databases/beta_tub_iso-1_sequence_database_JA.fasta"
 
 # input BLASTn database generated here
-DB="" ### <- */reference_sequence_databases/beta_tub_iso-1_BLASTn_database/beta_tub_iso-1_BLASTn_database
+DB="" ### <- */reference_sequence_databases/beta_tub_iso-1_BLASTn_database
 
 # output
-BLAST_OUT="" ### <- */AHG_illumina_*_BLASTn_output.tsv
+BLAST_OUT="" ### <- */BLAST_kNN/*_BLASTn_output.tsv
 
 # setup
 mkdir -p "$(dirname "$BLAST_OUT")"

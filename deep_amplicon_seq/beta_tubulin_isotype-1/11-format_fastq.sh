@@ -3,10 +3,10 @@
 set -euo pipefail
 
 # input PEAR-ed and fastp-filtered fastq files
-INPUT_DIR="" ### <- */PEARed_FASTP_filtered
+INPUT_DIR="" ### <- */PEAR/filtered
 
 # output
-OUTPUT_DIR="" ### <- */PEARed_FASTP_filtered_FORMATTED
+OUTPUT_DIR="" ### <- */PEAR/formatted
 
 # setup
 mkdir -p "$OUTPUT_DIR"
@@ -40,4 +40,4 @@ for fq in "$INPUT_DIR"/*.fastq; do
 
 done
 
-echo "format_FASTQ_headers.sh done"
+echo "format_fastq.sh done"

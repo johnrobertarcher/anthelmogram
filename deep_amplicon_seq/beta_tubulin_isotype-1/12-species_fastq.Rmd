@@ -1,5 +1,5 @@
 ---
-title: "12-AHG_beta_tub_1_SPECIES_FASTQ"
+title: "beta tubulin isotype-1 species fastq"
 author: "John Archer"
 date: "2026-10-21"
 output: html_document
@@ -32,11 +32,11 @@ library(patchwork)
 create species-specific FASTQ files, derived from each sample, using generated kNN.tsv file
 ```{r}
 # inputs
-fastq_dir <- "" ### <- "AHG_illumina_*/genewiz_data/PEARed_FASTP_filtered_FORMATTED"
-map_file  <- "" ### <- "AHG_illumina_*/genewiz_data/kNN_taxonomy.tsv"
+fastq_dir <- "" ### <- */PEAR/formatted
+map_file  <- "" ### <- */BLAST_kNN/kNN_taxonomy.tsv
 
 # output
-out_dir <- "" ### <- AHG_illumina_*/genewiz_data/species_specific_FASTQ"
+out_dir <- "" ### <-*/species_fastq
 dir.create(out_dir, showWarnings = FALSE, recursive = TRUE)
 
 # load kNN table

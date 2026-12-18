@@ -3,10 +3,10 @@
 set -euo pipefail
 
 # input */BLASTn_output.tsv
-BLAST_OUT="" ### <- */BLASTn_output.tsv
+BLAST_OUT="/Users/john.archer/Desktop/test/BLAST/BLASTn_output.tsv" ### <- */BLASTn_output.tsv
 
 # output
-KNN_OUT="" ### <- */kNN_taxonomy.tsv
+KNN_OUT="" ### <- */BLAST_kNN/kNN_taxonomy.tsv
 
 # kNN classifier (kNN = 3)
 echo "kNN classifier in progress"

@@ -1,5 +1,5 @@
 ---
-title: "01-AHG_beta_tub_1_READ_PROCESSING"
+title: "beta tubulin isotype-1 read processing"
 author: "John Archer"
 date: "2026-10-21"
 output: html_document

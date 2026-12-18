@@ -3,15 +3,21 @@
 # NOTE: output fasta is an alignment
 set -euo pipefail
 
-# input MOTHUR_initial_filtering.sh output
-INPUT_DIR="" ### <- MOTHUR_initial_filtering.sh output path
-FASTA="$INPUT_DIR/" ### <- */AHG_illumina_*_stability_filetrim.contigs.good.fasta
+# activate 'beta_tubulin_isotype-1' conda environment
+eval "$(conda shell.bash hook)"
+set +u
+conda activate beta_tubulin_isotype-1
+set -u
 
-# input reference database: 
+# input MOTHUR_filter.sh output
+INPUT_DIR="" ### <- */MOTHUR
+FASTA="$INPUT_DIR/" ### <- *_stability_filetrim.contigs.good.fasta
+
+# input reference database
 REF="" ### <- */reference_databases/beta_tubulin_isotype-1/beta_tub_iso-1_sequence_database_JA.fasta
 
 # output
-OUTPUT_DIR="" ### <- */AHG_illumina_*_MOTHUR_aligned
+OUTPUT_DIR="" ### <- */MOTHUR
 
 # setup
 mkdir -p "$OUTPUT_DIR"
@@ -19,9 +25,9 @@ mkdir -p "$OUTPUT_DIR"
 # MOTHUR align.seqs
 mothur "#align.seqs(fasta=$FASTA, reference=$REF, outputdir=$OUTPUT_DIR, processors=8)"
 
-echo "MOTHUR_map.sh done"
+echo "MOTHUR_align.sh done"
 
 # output file names: 
-# */AHG_illumina_*_stability_filetrim.contigs.good.align
-# */AHG_illumina_*_stability_filetrim.contigs.good.align_report
-# */AHG_illumina_*_stability_filetrim.contigs.good.flip.accnos
+# *_stability_filetrim.contigs.good.align
+# *_stability_filetrim.contigs.good.align_report
+# *_stability_filetrim.contigs.good.flip.accnos

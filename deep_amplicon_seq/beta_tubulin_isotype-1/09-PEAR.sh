@@ -2,11 +2,17 @@
 ### join cutadapt’ed paired-end reads to form contigs using PEAR (minimum overlap: 10 bp)
 set -euo pipefail
 
+# activate 'beta_tubulin_isotype-1' conda environment
+eval "$(conda shell.bash hook)"
+set +u
+conda activate beta_tubulin_isotype-1
+set -u
+
 # input cutadapt'ed paired-end reads
 INPUT_DIR="" ### <- cutadapt output filepath: */cutadapt_beta_tubulin_isotype-1
 
 # output
-OUTPUT_DIR="" ### <- */AHG_illumina_*_PEAR_output
+OUTPUT_DIR="" ### <- */PEAR
 
 # setup
 mkdir -p "$OUTPUT_DIR"
