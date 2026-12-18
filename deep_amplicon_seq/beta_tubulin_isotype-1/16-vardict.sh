@@ -4,29 +4,36 @@
 # NOTE: uses a minimum frequency of 0.1% and maximum allowed mismatches of 40 compared with reference sequences; stores raw .txt files in one folder and .vcf files (converted from .txt files) in another
 set -euo pipefail
 
+# activate 'beta_tubulin_isotype-1' conda environment
+eval "$(conda shell.bash hook)"
+set +u
+conda activate beta_tubulin_isotype-1
+set -u
+
 # input reference fasta
 REF="" ### <- */reference_sequence_databases/beta_tub_iso-1_consensus_sequences_JA.fasta
 
-# input BAM directory (PICKARD_read_groups.sh output)
-BAM_DIR="" ### <- */PICKARD_output
+# input BAM directory (PICKARD.sh output)
+BAM_DIR="" ### <- */PICKARD
 
 # input curated beta-tubulin-isotype-1 amplicon BED file
 BED="" ### <- */reference_sequence_databases/vardict_BED_coordinates_JA.bed
 
 # output
-RAW_DIR="" ### <- */VarDict/VarDict_raw
-VCF_DIR="" ### <- */VarDict/VarDict_VCF
-LOG_DIR="" ### <- */Vardict/VarDict_logs
-
-# vardict helper scripts
-VARDICT_SHARE="/Users/john.archer/ls/share/vardict-1.8.2-2"
-TEST_STRAND="${VARDICT_SHARE}/teststrandbias.R"
-VCF_CONVERT="${VARDICT_SHARE}/var2vcf_valid.pl"
+OUTPUT_DIR="" ### <- */* 
+RAW_DIR="$OUTPUT_DIR/VarDict/VarDict_raw" ### <- */VarDict/VarDict_raw
+VCF_DIR="$OUTPUT_DIR/VarDict/VarDict_VCF" ### <- */VarDict/VarDict_VCF
+LOG_DIR="$OUTPUT_DIR/Vardict/VarDict_logs" ### <- */Vardict/VarDict_logs
 
 # setup
 mkdir -p "$RAW_DIR"
 mkdir -p "$VCF_DIR"
 mkdir -p "$LOG_DIR"
+
+# vardict helper scripts
+VARDICT_SHARE="/Users/john.archer/ls/share/vardict-1.8.2-2"
+TEST_STRAND="${VARDICT_SHARE}/teststrandbias.R"
+VCF_CONVERT="${VARDICT_SHARE}/var2vcf_valid.pl"
 
 # index reference if needed
 if [ ! -f "${REF}.fai" ]; then

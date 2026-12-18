@@ -2,11 +2,17 @@
 ### use PICKARD TOOLS to add header and sample information back to BAM files (lost during BAM processing) and re-index
 set -euo pipefail
 
+# activate 'beta_tubulin_isotype-1' conda environment
+eval "$(conda shell.bash hook)"
+set +u
+conda activate beta_tubulin_isotype-1
+set -u
+
 # input BWA alignments
-BAM_DIR="" ### <- */BWA_alignments
+BAM_DIR="" ### <- */BWA
 
 # output
-OUT_DIR="" ### <- */PICKARD_output
+OUT_DIR="" ### <- */PICKARD
 
 # setup
 mkdir -p "$OUT_DIR"
@@ -33,4 +39,4 @@ do
 
 done
 
-echo "PICKARD_read_groups.sh done"
+echo "PICKARD.sh done"

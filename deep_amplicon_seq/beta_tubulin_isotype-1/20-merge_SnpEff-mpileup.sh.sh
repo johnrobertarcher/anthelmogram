@@ -4,10 +4,10 @@
 set -euo pipefail
 
 # input bcftools output
-MPILEUP_DIR="" ### <- */bcftools_output
+MPILEUP_DIR="" ### <- */bcftools
 
 # input SnpEff output
-SNPEFF_DIR="" ### <- */SnpEff_output
+SNPEFF_DIR="" ### <- */SnpEff
 
 # input curated [bcftools_BED_coordinates_JA.bed] file
 BED="" ### <- */reference_databases/beta_tubulin_isotype-1/bcftools_BED_coordinates_JA.bed
@@ -190,4 +190,4 @@ rm "$ANN_TMP"
 ### convert .tsv to .csv for easy viewing
 tr '\t' ',' < "$OUT" > "$CSV"
 
-echo "merge_vardict-SnpEff_and_mpileup.sh done"
+echo "merge_SnpEff-mpileup.sh done"

@@ -3,14 +3,20 @@
 # NOTE: species-level calls only; removes genus-level calls
 set -euo pipefail
 
-# input fastq directory (generated during [12-AHG_beta_tub_1_SPECIES_FASTQ.Rmd])
-FASTQ_DIR="" ### <- */species_specific_FASTQ
+# activate 'beta_tubulin_isotype-1' conda environment
+eval "$(conda shell.bash hook)"
+set +u
+conda activate beta_tubulin_isotype-1
+set -u
+
+# input fastq directory (generated during [12-species_fastq.Rmd])
+FASTQ_DIR="" ### <- */species_fastq
 
 # input reference database
 REF="" ### <- */reference_databases/beta_tubulin_isotype-1/reference_directory/beta_tub_iso-1_consensus_sequences_JA.fasta
 
 # output
-OUT_DIR="" ### <- */BWA_alignments
+OUT_DIR="" ### <- */BWA
 
 # threads
 THREADS=8

@@ -3,6 +3,12 @@
 # NOTE: uses curated beta-tubulin-isotype-1 amplicon .gff3 file that defines amplicon features (introns, CDS, etc), [beta_tubulin_isotype_1_JA.gff3], generated using [create_beta_tubulin_isotype-1_gff.sh]
 set -euo pipefail
 
+# activate 'beta_tubulin_isotype-1' conda environment
+eval "$(conda shell.bash hook)"
+set +u
+conda activate beta_tubulin_isotype-1
+set -u
+
 # input
 SNPEFF_JAR="/Users/john.archer/ls/share/snpeff-5.4.0c-0/snpEff.jar"
 SNPEFF_CONFIG="/Users/john.archer/ls/share/snpeff-5.4.0c-0/snpEff.config"
@@ -10,10 +16,10 @@ SNPEFF_DATA="/Users/john.archer/ls/share/snpeff-5.4.0c-0/data"
 GENOME="beta_tubulin_isotype_1"
 REF_FASTA="" ### <- */reference_sequence_databases/beta_tub_iso-1_consensus_sequences_JA.fasta
 GFF3="" ### <- */reference_sequence_databases/beta_tubulin_isotype_1_JA.gff3
-VCF_DIR="" ### <- */VarDict_VCF
+VCF_DIR="" ### <- */VarDict/VarDict_VCF
 
 # output
-OUT_DIR="" ### <- */SnpEff_output
+OUT_DIR="" ### <- */SnpEff
 
 # setup
 mkdir -p "$OUT_DIR"
@@ -83,4 +89,4 @@ do
 
 done
 
-echo "vardict_SnpEff.sh done"
+echo "SnpEff.sh done"

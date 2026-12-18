@@ -3,7 +3,7 @@
 set -euo pipefail
 
 # input
-SNPEFF_DIR="" ### <- */SnpEff_output
+SNPEFF_DIR="" ### <- */SnpEff
 
 # output
 OUT="" ### <- */vardict_beta_tubulin_codons_167_198_200_abundance.tsv

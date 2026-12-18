@@ -2,6 +2,12 @@
 ### filter PEAR-ed fastq files using FASTP: filters out any sample < 200 bp and > 450 bp, and any sequence with > ~1% ambiguous bases
 set -euo pipefail
 
+# activate 'beta_tubulin_isotype-1' conda environment
+eval "$(conda shell.bash hook)"
+set +u
+conda activate beta_tubulin_isotype-1
+set -u
+
 # input directory (PEAR output)
 INPUT_DIR="" ### <- */PEAR
 
