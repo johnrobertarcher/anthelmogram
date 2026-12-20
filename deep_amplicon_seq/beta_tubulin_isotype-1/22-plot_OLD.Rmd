@@ -1,5 +1,5 @@
 ---
-title: "22-AHG_beta_tub_1_PLOT"
+title: "beta tubulin isotype-1: plot"
 author: "John Archer"
 date: "2026-10-21"
 output: html_document
