@@ -9,26 +9,6 @@ output: html_document
 RUN ID: [X]
 #########################
 
-packages
-```{r}
-library(DECIPHER)
-library(dada2)
-library(ShortRead)
-library(Biostrings)
-library(ggplot2)
-library(stringr)
-library(readr)
-library(data.table)
-library(dplyr)
-library(tidyr)
-library(ShortRead)
-library(purrr)
-library(patchwork)
-library(tidyverse)
-library(scales)
-library(patchwork)
-```
-
 input .csv and define sample of interest
 ```{r}
 # input .csv
@@ -38,7 +18,14 @@ csv_path <- "//Users/john.archer/Documents/Glasgow/anthelmogram/illumina_runs/AH
 sample_id <- "107"
 ```
 
-plot_1: relative abundance of resistant alleles vs susceptible alleles in all present species
+load packages
+```{r}
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+```
+
+plot_1: relative abundance of resistant and susceptible alleles in all present species
 ```{r}
 # read data to dataframe
 df <- read.csv(csv_path, stringsAsFactors = FALSE)
