@@ -1,5 +1,5 @@
 #!/bin/bash
-### create and install 'beta_tubulin_isotype-1' conda environment
+### create 'beta_tubulin_isotype-1' conda environment and install required packages
 set -eo pipefail
 
 # name environment

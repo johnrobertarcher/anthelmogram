@@ -91,6 +91,7 @@ do
         | perl "$VCF_CONVERT" \
             -N "$sample" \
             -E \
+            -A \
             -f "$MIN_AF" \
         >"$VCF_OUT" 2>>"$LOG_OUT"
 
