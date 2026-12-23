@@ -56,7 +56,7 @@ fi
 # move
 mv "$PICKED_FASTA" "$FILTERED_FASTA"
 
-echo "MOTHUR_alignment_filter.sh done"
+echo "06-MOTHUR_alignment_filter.sh done"
 
 # output file names:
 # *_stability_filetrim.contigs.good.pick.fasta

@@ -16,10 +16,10 @@ SNPEFF_DATA="/Users/john.archer/ls/share/snpeff-5.4.0c-0/data"
 GENOME="beta_tubulin_isotype_1"
 REF_FASTA="" ### <- */reference_sequence_databases/beta_tub_iso-1_consensus_sequences_JA.fasta
 GFF3="" ### <- */reference_sequence_databases/beta_tubulin_isotype_1_JA.gff3
-VCF_DIR="" ### <- */VarDict/VarDict_VCF
+VCF_DIR="" ### <- */VARDICT/VarDict_VCF
 
 # output
-OUT_DIR="" ### <- */SnpEff
+OUT_DIR="" ### <- */SnpEff/unfiltered
 
 # setup
 mkdir -p "$OUT_DIR"
@@ -89,4 +89,4 @@ do
 
 done
 
-echo "SnpEff.sh done"
+echo "17-SnpEff.sh done"

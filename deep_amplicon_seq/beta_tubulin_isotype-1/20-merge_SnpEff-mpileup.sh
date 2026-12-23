@@ -4,21 +4,19 @@
 set -euo pipefail
 
 # input bcftools output
-MPILEUP_DIR="" ### <- */bcftools
+MPILEUP_DIR="" ### <- */BCFtools
 
 # input SnpEff output
-SNPEFF_DIR="" ### <- */SnpEff
+SNPEFF_DIR="" ### <- */SnpEff/unfiltered
 
 # input curated [bcftools_BED_coordinates_JA.bed] file
 BED="" ### <- */reference_databases/beta_tubulin_isotype-1/bcftools_BED_coordinates_JA.bed
 
 # output (.tsv then convered to .csv)
-OUT="" ### <- */beta_tubulin_codons_merged.tsv
+OUT="" ### <- */*FINAL_OUTPUT_UNFILTERED.tsv
 CSV="${OUT%.tsv}.csv"
 HEADER="Sample\tSpecies\tCHROM\tPOS\tBeta_codon\tSusceptible_reads\tResistant_reads\tTotal_depth\tAF\tEffect\tProtein_change\tCodon_change"
 echo -e "$HEADER" > "$OUT"
-
-
 
 ### extract all bcftools mpileup posistions
 for vcf in "$MPILEUP_DIR"/*.vcf.gz
@@ -185,9 +183,7 @@ NR==FNR {
 mv "${OUT}.tmp" "$OUT"
 rm "$ANN_TMP"
 
-
-
 ### convert .tsv to .csv for easy viewing
 tr '\t' ',' < "$OUT" > "$CSV"
 
-echo "merge_SnpEff-mpileup.sh done"
+echo "20-merge_SnpEff-mpileup.sh done"

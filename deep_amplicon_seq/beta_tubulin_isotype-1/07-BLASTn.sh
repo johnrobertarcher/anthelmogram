@@ -54,4 +54,4 @@ blastn \
     -num_threads 8 \
     -out "$BLAST_OUT"
 
-echo "BLASTn.sh done"
+echo "07-BLASTn.sh done"

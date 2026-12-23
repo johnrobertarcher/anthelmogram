@@ -81,4 +81,4 @@ END {
 }
 ' "$BLAST_OUT" > "$KNN_OUT"
 
-echo "kNN.sh done"
+echo "08-kNN.sh done"

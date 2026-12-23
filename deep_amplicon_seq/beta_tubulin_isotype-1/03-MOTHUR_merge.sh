@@ -22,7 +22,7 @@ THREADS=8
 # MOTHUR make.contigs
 mothur "#make.contigs(file=$FILELIST, outputdir=$OUT_DIR, processors=$THREADS)"
 
-echo "MOTHUR_merge.sh done"
+echo "03-MOTHUR_merge.sh done"
 
 # output file names: 
 # */*_stability_file.trim.contigs.fasta

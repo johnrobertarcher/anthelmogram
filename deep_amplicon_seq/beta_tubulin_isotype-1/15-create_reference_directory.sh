@@ -33,7 +33,7 @@ bwa index "$REF_COPY"
 
 
 # check outputs created successfully
-echo "create_reference_directory.sh done - reference directory contents:"
+echo "15-create_reference_directory.sh done - reference directory contents:"
 ls -lh "$REF_DIR"
 echo "generated files:"
 echo "  FASTA  : $REF_COPY"

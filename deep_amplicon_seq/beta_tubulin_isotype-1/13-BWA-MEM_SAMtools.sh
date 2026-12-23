@@ -57,4 +57,4 @@ do
 
 done
 
-echo "BWA_mem_SAMtools.sh done"
+echo "13-BWA-MEM_SAMtools.sh done"

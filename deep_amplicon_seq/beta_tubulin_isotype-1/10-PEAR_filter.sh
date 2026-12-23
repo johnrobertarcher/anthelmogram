@@ -57,4 +57,4 @@ for f in "$INPUT_DIR"/*.assembled.fastq; do
 
 done
 
-echo "PEAR_filter.sh done"
+echo "10-PEAR_filter.sh done"

@@ -3,10 +3,10 @@
 set -euo pipefail
 
 # input
-SNPEFF_DIR="" ### <- */SnpEff
+SNPEFF_DIR="" ### <- */SnpEff/unfiltered
 
 # output
-OUT="" ### <- */vardict_beta_tubulin_codons_167_198_200_abundance.tsv
+OUT="" ### <- */SnpEff/SnpEff_FILTERED.tsv
 
 # extract read count data
 echo -e "Sample\tSpecies\tCHROM\tPOS\tREF\tALT\tEffect\tProtein_change\tCodon_change\tBeta_codon\tSusceptible_reads\tResistant_reads\tTotal_depth\tAF" \
@@ -78,4 +78,4 @@ done
 CSV="${OUT%.tsv}.csv"
 sed 's/\t/,/g' "$OUT" > "$CSV"
 
-echo "codon_data_extraction.sh done"
+echo "18-SnpEff_filter.sh done"

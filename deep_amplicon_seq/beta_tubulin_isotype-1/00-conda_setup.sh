@@ -35,4 +35,4 @@ echo "checking installed packages:"
 conda list
 
 echo "environment '$ENV_NAME' created and activated"
-echo "beta_tubulin_isotype-1_environment.sh done"
+echo "00-conda_setup.sh done"

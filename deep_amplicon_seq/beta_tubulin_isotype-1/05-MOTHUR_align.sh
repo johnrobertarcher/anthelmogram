@@ -25,7 +25,7 @@ mkdir -p "$OUTPUT_DIR"
 # MOTHUR align.seqs
 mothur "#align.seqs(fasta=$FASTA, reference=$REF, outputdir=$OUTPUT_DIR, processors=8)"
 
-echo "MOTHUR_align.sh done"
+echo "05-MOTHUR_align.sh done"
 
 # output file names: 
 # *_stability_filetrim.contigs.good.align

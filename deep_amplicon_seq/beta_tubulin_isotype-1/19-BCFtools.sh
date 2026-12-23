@@ -21,7 +21,7 @@ REF="" ### <- */reference_sequence_databases/beta_tub_iso-1_consensus_sequences_
 REGIONS="" ### <- */reference_sequence_databases/bcftools_BED_coordinates_JA.bed
 
 # output
-OUT_DIR="" ### <- */bcftools
+OUT_DIR="" ### <- */BCFtools
 
 # setup
 mkdir -p "$OUT_DIR"
@@ -47,4 +47,4 @@ for bam in "$BAM_DIR"/*.bam; do
 
 done
 
-echo "bcftools.sh done"
+echo "19-BCFtools.sh done"

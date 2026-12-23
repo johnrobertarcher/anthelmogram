@@ -21,9 +21,9 @@ BED="" ### <- */reference_sequence_databases/vardict_BED_coordinates_JA.bed
 
 # output
 OUTPUT_DIR="" ### <- */* 
-RAW_DIR="$OUTPUT_DIR/VarDict/VarDict_raw" ### <- */VarDict/VarDict_raw
-VCF_DIR="$OUTPUT_DIR/VarDict/VarDict_VCF" ### <- */VarDict/VarDict_VCF
-LOG_DIR="$OUTPUT_DIR/Vardict/VarDict_logs" ### <- */Vardict/VarDict_logs
+RAW_DIR="$OUTPUT_DIR/VarDict_raw" ### <- */VarDict_raw
+VCF_DIR="$OUTPUT_DIR/VarDict_VCF" ### <- */VarDict_VCF
+LOG_DIR="$OUTPUT_DIR/VarDict_logs" ### <- */VarDict_logs
 
 # setup
 mkdir -p "$RAW_DIR"
@@ -97,4 +97,4 @@ do
 
 done
 
-echo "vardict.sh done"
+echo "16-vardict.sh done"

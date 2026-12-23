@@ -40,4 +40,4 @@ for fq in "$INPUT_DIR"/*.fastq; do
 
 done
 
-echo "format_fastq.sh done"
+echo "11-format_fastq.sh done"

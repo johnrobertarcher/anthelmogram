@@ -39,4 +39,4 @@ do
 
 done
 
-echo "PICKARD.sh done"
+echo "14-PICKARD.sh done"
