@@ -13,10 +13,10 @@
 set -euo pipefail
 
 # input csv generated using merge_vardict-SnpEff_and_mpileup.sh
-IN="" ### <- */*FINAL_OUTPUT_UNFILTERED.csv
+IN="/Users/john.archer/Desktop/test/FINAL_OUTPUT_UNFILTERED.csv" ### <- */*FINAL_OUTPUT_UNFILTERED.csv
 
 # output new csv
-OUT="" ### <- */*FINAL_OUTPUT_FILTERED.csv
+OUT="/Users/john.archer/Desktop/test/FINAL_OUTPUT_FILTERED.csv" ### <- */*FINAL_OUTPUT_FILTERED.csv
 
 # format
 awk -F',' '
@@ -128,4 +128,4 @@ END{
 
 ' "$IN" > "$OUT"
 
-echo "21-filter_SnpEff-mpileup.sh done"
+echo "filter_csv.sh done"

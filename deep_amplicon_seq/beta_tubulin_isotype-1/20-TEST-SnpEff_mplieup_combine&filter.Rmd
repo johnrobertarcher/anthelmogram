@@ -1,0 +1,128 @@
+---
+title: "20-SnpEff_mpileup_combine&filter"
+author: "John Archer"
+date: "2026-12-23"
+output: html_document
+---
+
+reads per species and proportion of each resistance mutation, per sample
+```{r}
+# input
+mpileup_dir <- "/Users/john.archer/Desktop/test/BCFtools" ### <- */BCFtools
+snpeff_dir  <- "/Users/john.archer/Desktop/test/SnpEff" ### <- */SnpEff
+out_csv     <- "/Users/john.archer/Desktop/test/beta_tubulin_isotype-1_SUMMARY.csv" 
+                ### <- */beta_tubulin_isotype-1_SUMMARY.csv
+
+# define minimum read depth permitted
+min_depth   <- 100 ### <- 100 (species below this read depth value are removed)
+
+# define position of codons of interest (167, 198. 200) in amplicon (28, 59, 61, respectively)
+codons <- c("28" = 167, "59" = 198, "61" = 200)
+
+
+
+
+
+
+read_vcf <- function(path) {
+  x <- readLines(path)
+  x <- x[!startsWith(x, "#")]
+  if (length(x) == 0) return(NULL)
+  do.call(rbind, strsplit(x, "\t", fixed = TRUE))
+}
+
+
+
+
+
+info_value <- function(info, key) {
+  hit <- grep(paste0("^", key, "="), strsplit(info, ";", fixed = TRUE)[[1]], value = TRUE)
+  if (length(hit)) sub("^[^=]*=", "", hit[1]) else NA_character_
+}
+
+# reads per species: median depth over the codon positions
+depth_one <- function(path) {
+  v <- read_vcf(path)
+  if (is.null(v)) return(NULL)
+  v <- v[!grepl("^INDEL", v[, 8]), , drop = FALSE]
+  d <- mapply(function(fmt, val) {
+    i <- match("AD", strsplit(fmt, ":")[[1]])
+    sum(as.numeric(strsplit(strsplit(val, ":")[[1]][i], ",")[[1]]))
+  }, v[, 9], v[, 10])
+  med <- tapply(d, v[, 1], median)
+  data.frame(sample = sub("\\.vcf\\.gz$", "", basename(path)),
+             chrom = names(med), total_reads = round(as.numeric(med)))
+}
+
+# missense mutations at codons 167, 198 and 200
+mutations_one <- function(path) {
+  v <- read_vcf(path)
+  if (is.null(v)) return(NULL)
+  rows <- lapply(seq_len(nrow(v)), function(i) {
+    ann <- info_value(v[i, 8], "ANN")
+    if (is.na(ann)) return(NULL)
+    f <- strsplit(strsplit(ann, ",")[[1]][1], "|", fixed = TRUE)[[1]]
+    if (!grepl("missense_variant", f[2])) return(NULL)
+    m <- regmatches(f[11], regexec("^p\\.([A-Za-z]{3})([0-9]+)([A-Za-z]{3})$", f[11]))[[1]]
+    if (length(m) == 0 || !m[3] %in% names(codons)) return(NULL)
+    data.frame(sample = sub("\\.snpeff\\.vcf$", "", basename(path)),
+               chrom = v[i, 1],
+               mutation = paste0(m[2], codons[m[3]], m[4]),
+               prop = as.numeric(info_value(v[i, 8], "VD")) /
+                      as.numeric(info_value(v[i, 8], "DP")))
+  })
+  do.call(rbind, rows)
+}
+
+# combine
+depth <- do.call(rbind, lapply(
+  list.files(mpileup_dir, "\\.vcf\\.gz$", full.names = TRUE), depth_one))
+if (is.null(depth)) stop("No mpileup data found in ", mpileup_dir)
+
+snpeff_files <- list.files(snpeff_dir, "\\.snpeff\\.vcf$", full.names = TRUE)
+if (length(snpeff_files) == 0) stop("No SnpEff files found in ", snpeff_dir)
+muts <- do.call(rbind, lapply(snpeff_files, mutations_one))
+if (is.null(muts)) {
+  muts <- data.frame(sample = character(), chrom = character(),
+                     mutation = character(), prop = numeric())
+} else {
+  muts <- aggregate(prop ~ sample + chrom + mutation, data = muts, FUN = sum)
+}
+
+unmatched <- !paste(muts$sample, muts$chrom) %in% paste(depth$sample, depth$chrom)
+if (any(unmatched)) warning("Some mutations have no matching mpileup depth")
+
+res <- merge(muts, depth, by = c("sample", "chrom"))
+res$reads <- round(res$prop * res$total_reads)
+
+sus <- do.call(rbind, lapply(seq_len(nrow(depth)), function(i) {
+  d <- depth[i, ]
+  r <- res[res$sample == d$sample & res$chrom == d$chrom, ]
+  if (sum(r$prop) > 1) warning("Proportions exceed 1: ", d$sample, " ", d$chrom)
+  left <- max(d$total_reads - sum(r$reads), 0)
+  data.frame(d, mutation = NA_character_, reads = left,
+             prop = if (d$total_reads > 0) left / d$total_reads else NA)
+}))
+
+# format
+cols <- c("sample", "chrom", "mutation", "reads", "total_reads", "prop")
+out <- rbind(sus[, cols], res[, cols])
+out$species <- sub("_beta$", "", out$chrom)
+out$read_state <- ifelse(is.na(out$mutation), "susceptible", "mutation")
+
+# filter: keep only sample/species combinations with enough depth
+out <- out[out$total_reads >= min_depth, ]
+
+# add 'sample_ID' column for downstream plotting
+out$sample_ID <- ifelse(grepl("^[0-9]+\\.", out$sample),
+                        sub("^([0-9]+)\\..*$", "\\1", out$sample), NA)
+
+# susceptible row first within each sample and species
+out <- out[order(out$sample, out$species, out$read_state != "susceptible"),
+           c("sample", "sample_ID", "species", "read_state", "mutation",
+             "reads", "total_reads", "prop")]
+names(out)[names(out) == "prop"] <- "allele_proportion"
+
+# write to .csv
+write.csv(out, out_csv, row.names = FALSE)
+```

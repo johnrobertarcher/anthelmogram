@@ -19,7 +19,7 @@ GFF3="" ### <- */reference_sequence_databases/beta_tubulin_isotype_1_JA.gff3
 VCF_DIR="" ### <- */VARDICT/VarDict_VCF
 
 # output
-OUT_DIR="" ### <- */SnpEff/unfiltered
+OUT_DIR="" ### <- */SnpEff
 
 # setup
 mkdir -p "$OUT_DIR"
