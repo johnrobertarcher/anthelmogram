@@ -11,8 +11,8 @@ ANTHELMOGRAM ILLUMINA RUN ID:
 setup
 ```{r}
 # input
-mpileup_dir <- "" ### <- */BCFtools
 snpeff_dir <- "" ### <- */SnpEff
+mpileup_dir <- "" ### <- */BCFtools
 out_csv <- "" ### <- */beta_tubulin_isotype-1_SUMMARY.csv
 
 # define minimum read depth permitted
