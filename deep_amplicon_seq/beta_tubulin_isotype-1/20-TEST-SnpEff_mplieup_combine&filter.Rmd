@@ -1,9 +1,18 @@
 ---
-title: "20-SnpEff_mpileup_combine&filter"
+title: "20-SnpEff_mplieup_combine&filter.Rmd"
 author: "John Archer"
 date: "2026-12-23"
 output: html_document
 ---
+
+BETA TUBULIN ISOTYPE-1: COMBINE AND FILTER SnpEff/MPILEUP OUTPUT
+ANTHELMOGRAM ILLUMINA RUN ID:
+
+
+
+
+
+
 
 reads per species and proportion of each resistance mutation, per sample
 ```{r}

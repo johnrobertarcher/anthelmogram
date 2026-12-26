@@ -1,13 +1,12 @@
 ---
-title: "beta tubulin isotype-1 read processing"
+title: "01-read_processing.Rmd"
 author: "John Archer"
 date: "2026-10-21"
 output: html_document
 ---
 
-#########################
-RUN ID: [X]
-#########################
+BETA TUBULIN ISOTYPE-1: READ PROCESSING
+ANTHELMOGRAM ILLUMINA RUN ID:
 
 packages
 ```{r}

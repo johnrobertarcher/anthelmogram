@@ -1,13 +1,12 @@
 ---
-title: "beta tubulin isotype-1 species fastq"
+title: "12-species_fastq.Rmd"
 author: "John Archer"
 date: "2026-10-21"
 output: html_document
 ---
 
-#########################
-RUN ID: [X]
-#########################
+BETA TUBULIN ISOTYPE-1: SPECIES FASTQ
+ANTHELMOGRAM ILLUMINA RUN ID:
 
 packages
 ```{r}
