@@ -1,0 +1,73 @@
+---
+title: "21-plot"
+author: "John Archer"
+date: "2026-12-26"
+output: html_document
+---
+
+BETA TUBULIN ISOTYPE-1: PLOT
+ANTHELMOGRAM ILLUMINA RUN ID:
+
+input
+```{r}
+csv <- ""  ### <- */beta_tubulin_isotype-1_SUMMARY.csv
+sample_id <-  ### <- sample_ID
+```
+
+
+packages
+```{r}
+library(ggplot2)
+```
+
+plot_1
+```{r}
+```
+
+plot_2
+```{r}
+# read in data
+df <- read.csv(csv)
+df <- df[which(df$sample_ID == sample_id), ]
+
+# stop if no data avaliable for defined sample
+if (nrow(df) == 0) stop("no data for sample ID ", sample_id)
+
+# create new column ('allele') for plotting
+df$allele <- ifelse(df$read_state == "susceptible", "Susceptible", df$mutation)
+
+# extract mutations present
+muts <- sort(setdiff(unique(df$allele), "Susceptible"))
+
+# ensure proportion of susceptible reads is plotted at bottom of bar, with proportion of mutations stacked on top
+df$allele <- factor(df$allele, levels = c(muts, "Susceptible"))
+
+# define mutation colours to be plotted (any other mutation coloured grey)
+cols <- setNames(rep("grey60", length(muts)), muts)
+known <- c(Phe167Tyr = "#7CAE00", # codon 167 mutation 
+           
+           Glu198Ala = "#C77CFF", # codon 198 mutation 
+           Glu198Gly = "#CC79A7", # codon 198 mutation 
+           Glu198Leu = "#E69F00", # codon 198 mutation 
+           
+           Phe200Tyr = "#F8766D") # codon 200 mutation 
+cols[intersect(muts, names(known))] <- known[intersect(muts, names(known))]
+cols <- c(cols, 
+          Susceptible = "#00BFC4") # susceptible at all three codons
+
+# extract number of total reads per species to plot above bars
+depth <- unique(df[, c("species", "total_reads")])
+
+# plot
+plot_2 <- ggplot(df, aes(species, allele_proportion)) +
+  geom_col(aes(fill = allele), width = 0.8) +
+  geom_text(data = depth, aes(y = 1.04, label = paste("total reads:", total_reads)), size = 3) +
+  scale_fill_manual(values = cols) +
+  scale_x_discrete(labels = function(x) gsub("_", " ", x)) +
+  scale_y_continuous(breaks = seq(0, 1, 0.25), limits = c(0, 1.1)) +
+  labs(title = paste("sample", sample_id), x = NULL,
+       y = "proportion of reads", fill = "allele") +
+  theme_bw() +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1, face = "italic"),
+        panel.grid.major.x = element_blank())
+```
