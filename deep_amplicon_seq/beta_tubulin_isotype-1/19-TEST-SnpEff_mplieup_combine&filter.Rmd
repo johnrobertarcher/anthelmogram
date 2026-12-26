@@ -13,6 +13,8 @@ setup
 # input
 snpeff_dir <- "" ### <- */SnpEff
 mpileup_dir <- "" ### <- */BCFtools
+
+# output
 out_csv <- "" ### <- */beta_tubulin_isotype-1_SUMMARY.csv
 
 # define minimum read depth permitted
